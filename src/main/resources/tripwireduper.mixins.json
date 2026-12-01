@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"package": "com.tripwireduper.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"TripwireHookMixin",
+		"TripwireBlockMixin",
+		"HopperBlockEntityMixin",
+		"LevelMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

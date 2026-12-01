@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "tripwireduper",
+	"version": "${version}",
+	"name": "TripwireDuper",
+	"description": "Tripwire hook duper with a configurable output. Edit config/tripwireduper.json and run /tripwireduper reload.",
+	"authors": ["Leivur Gargiulo"],
+	"license": "CC0-1.0",
+	"icon": "assets/tripwireduper/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.tripwireduper.Tripwireduper"]
+	},
+	"mixins": ["tripwireduper.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": ">=26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
