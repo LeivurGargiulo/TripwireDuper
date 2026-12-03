@@ -3,15 +3,26 @@
 	"id": "tripwireduper",
 	"version": "${version}",
 	"name": "TripwireDuper",
-	"description": "Tripwire hook duper with a configurable output. Edit config/tripwireduper.json and run /tripwireduper reload.",
-	"authors": ["Leivur Gargiulo"],
+	"description": "Tripwire hook duper with a configurable output. Edit config/tripwireduper.json and run /tripwireduper reload.\n\nReport issues to: https://github.com/LeivurGargiulo/tripwireduper-mod/issues",
+	"authors": [
+		"LeivurGargiulo"
+	],
+	"contact": {
+		"homepage": "https://github.com/LeivurGargiulo/tripwireduper-mod",
+		"sources": "https://github.com/LeivurGargiulo/tripwireduper-mod",
+		"issues": "https://github.com/LeivurGargiulo/tripwireduper-mod/issues"
+	},
 	"license": "CC0-1.0",
 	"icon": "assets/tripwireduper/icon.png",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["com.tripwireduper.Tripwireduper"]
+		"main": [
+			"com.tripwireduper.Tripwireduper"
+		]
 	},
-	"mixins": ["tripwireduper.mixins.json"],
+	"mixins": [
+		"tripwireduper.mixins.json"
+	],
 	"depends": {
 		"fabricloader": ">=0.19.5",
 		"minecraft": ">=26.3",

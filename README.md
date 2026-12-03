@@ -1,5 +1,9 @@
 # TripwireDuper (26.3, Fabric, JDK 25)
 
+![TripwireDuper](docs/thumbnail.png)
+
+**Report issues to:** https://github.com/LeivurGargiulo/tripwireduper-mod/issues
+
 Clean reimplementation of TripWireDuper 1.0.3 (CC0) with a configurable output.
 
 Build: `./gradlew build` -> `build/libs/tripwireduper-<version>.jar`
