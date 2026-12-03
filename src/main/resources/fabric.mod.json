@@ -3,14 +3,14 @@
 	"id": "tripwireduper",
 	"version": "${version}",
 	"name": "TripwireDuper",
-	"description": "Tripwire hook duper with a configurable output. Edit config/tripwireduper.json and run /tripwireduper reload.\n\nReport issues to: https://github.com/LeivurGargiulo/tripwireduper-mod/issues",
+	"description": "Tripwire hook duper with a configurable output. Edit config/tripwireduper.json and run /tripwireduper reload.\n\nReport issues to: https://github.com/LeivurGargiulo/TripwireDuper/issues",
 	"authors": [
 		"LeivurGargiulo"
 	],
 	"contact": {
-		"homepage": "https://github.com/LeivurGargiulo/tripwireduper-mod",
-		"sources": "https://github.com/LeivurGargiulo/tripwireduper-mod",
-		"issues": "https://github.com/LeivurGargiulo/tripwireduper-mod/issues"
+		"homepage": "https://github.com/LeivurGargiulo/TripwireDuper",
+		"sources": "https://github.com/LeivurGargiulo/TripwireDuper",
+		"issues": "https://github.com/LeivurGargiulo/TripwireDuper/issues"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/tripwireduper/icon.png",
