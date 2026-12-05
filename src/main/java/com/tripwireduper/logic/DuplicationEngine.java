@@ -62,13 +62,12 @@ public final class DuplicationEngine {
 		if (!TripwireStructureValidator.isDuplicationReady(level, structure, tracker, now, cfg.doorWindowTicks)) {
 			return;
 		}
-		spawnOutput(level, hookPos, facing, tracker, snap, now);
+		spawnOutput(level, hookPos, facing, snap);
 		tracker.recordDuplication(st, now);
 	}
 
 	/** Spawns the configured output at the hook. Public so a future command/test can reuse it. */
-	public void spawnOutput(Level level, BlockPos hookPos, Direction facing, TripwireStateTracker tracker,
-			ConfigManager.Snapshot snap, long now) {
+	public void spawnOutput(Level level, BlockPos hookPos, Direction facing, ConfigManager.Snapshot snap) {
 		DuperConfig cfg = snap.config();
 		List<ConfigManager.ResolvedOutput> outputs = snap.outputs();
 		RandomSource random = level.getRandom();
@@ -97,7 +96,6 @@ public final class DuplicationEngine {
 				entity.setDeltaMovement(fx * cfg.spawnSpeed, cfg.spawnUpwardSpeed, fz * cfg.spawnSpeed);
 				entity.setPickUpDelay(cfg.pickupDelayTicks);
 				level.addFreshEntity(entity);
-				tracker.blockHoppers(level, entity, now + cfg.hopperDelayTicks);
 			}
 		}
 	}

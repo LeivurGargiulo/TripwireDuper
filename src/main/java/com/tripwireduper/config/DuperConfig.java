@@ -22,8 +22,6 @@ public final class DuperConfig {
 	public int cooldownTicks = 5;
 	/** Pickup delay on spawned items, in ticks (players). */
 	public int pickupDelayTicks = 20;
-	/** Ticks hoppers are blocked from collecting the spawned items. */
-	public int hopperDelayTicks = 20;
 	/** How many ticks a minecart crossing the tripwire stays "recent". */
 	public int minecartWindowTicks = 2;
 	/** How many ticks a door/trapdoor/gate toggle stays "recent". */
@@ -67,7 +65,6 @@ public final class DuperConfig {
 		}
 		cooldownTicks = Math.max(0, cooldownTicks);
 		pickupDelayTicks = Math.clamp(pickupDelayTicks, 0, 32767);
-		hopperDelayTicks = Math.max(0, hopperDelayTicks);
 		minecartWindowTicks = Math.max(0, minecartWindowTicks);
 		doorWindowTicks = Math.max(0, doorWindowTicks);
 		maxTripwireLength = Math.clamp(maxTripwireLength, 1, 41);

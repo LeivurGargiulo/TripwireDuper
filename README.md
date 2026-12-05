@@ -14,7 +14,7 @@ Created on first launch. Apply edits with `/tripwireduper reload` (op level 2).
 - `outputs`: list of `{ item, minCount, maxCount, chance }`. Each entry is rolled separately per trigger;
   counts above the item's max stack size are split into several item entities.
   Example: `{ "item": "minecraft:diamond", "minCount": 3, "maxCount": 5, "chance": 0.5 }`
-- `cooldownTicks`, `pickupDelayTicks`, `hopperDelayTicks`, `minecartWindowTicks`, `doorWindowTicks`
+- `cooldownTicks`, `pickupDelayTicks`, `minecartWindowTicks`, `doorWindowTicks`
 - `maxTripwireLength`, `maxEntitiesPerTrigger`, `cleanupIntervalTicks`
 - `spawnForwardOffset`, `spawnYOffset`, `spawnSpeed`, `spawnUpwardSpeed`
 - `enabled`: master switch

@@ -1,6 +1,5 @@
 package com.tripwireduper.logic;
 
-import it.unimi.dsi.fastutil.ints.Int2LongOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2LongMap;
 import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
@@ -9,7 +8,6 @@ import java.util.Iterator;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.Level;
 
 /**
@@ -32,8 +30,6 @@ public final class TripwireStateTracker {
 		final Long2ObjectOpenHashMap<Structure> structures = new Long2ObjectOpenHashMap<>();
 		/** door/trapdoor/gate position -> tick it was toggled. Tiny: pruned as it is read. */
 		final Long2LongOpenHashMap doors = new Long2LongOpenHashMap();
-		/** item entity id -> tick until which hoppers must ignore it. */
-		final Int2LongOpenHashMap hopperBlocks = new Int2LongOpenHashMap();
 	}
 
 	private final Map<ResourceKey<Level>, LevelState> levels = new HashMap<>();
@@ -123,35 +119,6 @@ public final class TripwireStateTracker {
 			&& Math.abs(BlockPos.getZ(packed) - base.getZ()) <= 2;
 	}
 
-	// ---- hoppers ----------------------------------------------------------------------------
-
-	public void blockHoppers(Level level, ItemEntity item, long untilTick) {
-		if (untilTick > level.getGameTime()) {
-			level(level).hopperBlocks.put(item.getId(), untilTick);
-		}
-	}
-
-	/** Hot path (every hopper item pickup): returns after one isEmpty() check in the common case. */
-	public boolean shouldBlockHopper(ItemEntity item) {
-		if (levels.isEmpty()) {
-			return false;
-		}
-		LevelState s = levels.get(item.level().dimension());
-		if (s == null || s.hopperBlocks.isEmpty()) {
-			return false;
-		}
-		int id = item.getId();
-		long until = s.hopperBlocks.get(id);
-		if (until == 0L) {
-			return false; // fastutil default for a missing key
-		}
-		if (item.level().getGameTime() < until && item.isAlive()) {
-			return true;
-		}
-		s.hopperBlocks.remove(id);
-		return false;
-	}
-
 	// ---- housekeeping -----------------------------------------------------------------------
 
 	/** Drops expired entries and structures whose chunks are no longer loaded. */
@@ -162,7 +129,6 @@ public final class TripwireStateTracker {
 		}
 		long now = level.getGameTime();
 		s.doors.long2LongEntrySet().removeIf(e -> now - e.getLongValue() > maxWindowTicks);
-		s.hopperBlocks.int2LongEntrySet().removeIf(e -> now >= e.getLongValue());
 		s.structures.keySet().removeIf(k -> !level.hasChunkAt(BlockPos.of(k)));
 	}
 
